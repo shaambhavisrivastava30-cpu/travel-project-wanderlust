@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Blog - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Extra CSS for card popup */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      padding: 20px;
+      max-width: 500px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+    }
+
+    .close-btn {
+      cursor: pointer;
+      color: red;
+      font-weight: bold;
+      float: right;
+      font-size: 20px;
+    }
+
+    .card {
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>WANDERLUST</h1>
+    <p>Exploring the world, one place at a time</p>
+  </header>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="hero">Welcome to My Adventures</div>
+
+  <div class="content">
+    <div class="card" onclick="openModal('beach')">
+      <img src="beach.jpg" alt="Beach">
+      <h3>Beautiful Beaches</h3>
+      <p>Discover the most relaxing beaches around the world.</p>
+    </div>
+    <div class="card" onclick="openModal('mountain')">
+      <img src="mountain.jpg" alt="Mountain">
+      <h3>Majestic Mountains</h3>
+      <p>Hike the most breathtaking mountain trails.</p>
+    </div>
+  </div>
+
+  <!-- Modal for Beach -->
+  <div id="beach" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('beach')">&times;</span>
+      <h2>Beautiful Beaches</h2>
+      <p>Experience soft sand, crystal-clear waters, and sunsets that take your breath away. Popular beach destinations include Maldives, Bali, and Hawaii.</p>
+    </div>
+  </div>
+
+  <!-- Modal for Mountain -->
+  <div id="mountain" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal('mountain')">&times;</span>
+      <h2>Majestic Mountains</h2>
+      <p>Explore the world’s highest peaks and scenic trails. From the Himalayas to the Alps, mountain adventures bring peace and thrill together.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 My Travel Blog | All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+  </script>
+</body>
+</html>
